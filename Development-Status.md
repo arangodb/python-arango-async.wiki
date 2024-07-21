@@ -12,6 +12,7 @@
     - Introduce AioHTTPClient 🚧 
     - Simplify request and response as much as possible. Request and Response classes should not be responsible with serialization. They are low-level classes. Introducing generic types at that level makes customization hard, and this is something the community wishes to have.
 3. Arango Client
+    - Using the default HTTP client, create a basic ArangoClient
 4. Serialization
 - For serialization and de-serialization, we should a strategy pattern and let clients customize the process through that. Would be cool to also allow them to customize the default serializer for a given type.
 ```python
