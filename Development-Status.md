@@ -7,7 +7,7 @@
 
 ### Support basic CRUD operations
 1. Documentation
-- Use numpy-style docstrings
+- Use numpy-style docstrings (using sphinx.ext.napoleon)
 2. HTTP Client
     - Introduce AioHTTPClient 🚧 
     - Simplify request and response as much as possible. Request and Response classes should not be responsible with serialization. They are low-level classes. Introducing generic types at that level makes customization hard, and this is something the community wishes to have.
