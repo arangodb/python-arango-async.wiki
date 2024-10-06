@@ -9,13 +9,13 @@
 1. Documentation
 - Use google-style docstrings (using sphinx.ext.napoleon) ✅ 
 2. HTTP Client
-    - Introduce AioHTTPClient 🚧 
+    - Introduce AioHTTPClient ✅ 
     - Simplify request and response as much as possible. Request and Response classes should not be responsible with serialization. They are low-level classes. Introducing generic types at that level makes customization hard, and this is something the community wishes to have. ✅ 
-    - Add JWT authentication support 🚧 
+    - Add JWT authentication support ✅ 
 3. Arango Client
-    - Using the default HTTP client, create a basic ArangoClient
+    - Using the default HTTP client, create a basic ArangoClient ✅ 
 4. Serialization
-- For serialization and de-serialization, we should a strategy pattern and let clients customize the process through that. Would be cool to also allow them to customize the default serializer for a given type.
+- For serialization and de-serialization, we should a strategy pattern and let clients customize the process through that. Would be cool to also allow them to customize the default serializer for a given type. ✅ 
 ```python
 import json
 
@@ -60,3 +60,12 @@ class ArangoDBClient(Generic[T]):
         serialized_data = '{"name": "example", "value": 123}'  # Example data
         return self.deserializer(serialized_data)
 ``` 
+
+## Needed for first release
+1. CRUD Operations (single and multi-document)
+2. Transactions
+3. AQL support
+4. Basic management (list, truncate, create users)
+5. Support for `x-arango-async`
+6. Full test coverage
+7. All the above must be well documented with examples
