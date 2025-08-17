@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Arango Graph Demo (Sanic)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="/static/cytoscape.min.js"></script>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 20px; }
+    h1 { margin: 0 0 12px; font-size: 18px; }
+    .row { display: flex; gap: 16px; align-items: flex-start; }
+    .panel { border: 1px solid #ddd; padding: 12px; border-radius: 8px; }
+    #cy { width: 100%; height: 520px; border: 1px solid #eee; border-radius: 8px; }
+    ul { padding-left: 18px; }
+    textarea { width: 100%; height: 160px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    button { padding: 8px 12px; }
+    .col { flex: 1; }
+  </style>
+</head>
+<body>
+  <h1>ArangoDB Graphs</h1>
+  <div class="row">
+    <div class="panel col" style="max-width: 360px;">
+      <h2 style="font-size:16px;margin-bottom:8px;">Graphs</h2>
+      <ul id="graphList"></ul>
+      <button id="refreshBtn">Refresh</button>
+    </div>
+
+    <div class="panel col">
+      <h2 style="font-size:16px;margin-bottom:8px;">Upload a Graph</h2>
+      <p style="margin-top:0;">Paste JSON (see placeholder), then click Upload.</p>
+      <textarea id="uploadJson" placeholder='{
+  "name": "demo2",
+  "nodes": [{"_key": "A", {"_key":"B"}],
+  "edges": [{"_from":"A", "_to":"B"}]
+}'></textarea>
+      <div style="margin-top:8px;">
+        <button id="uploadBtn">Upload</button>
+        <span id="uploadMsg" style="margin-left:8px;color:#555;"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px;">
+    <h2 style="font-size:16px;margin-bottom:8px;">Visualization</h2>
+    <div id="cy"></div>
+  </div>
+
+  <script src="/static/index.js"></script>
+</body>
+</html>
+
+{
+  "name": "demo_star",
+  "nodes": [
+    {"_key": "X"},
+    {"_key": "A"},
+    {"_key": "B"}
+    {"_key": "C"},
+    {"_key": "D"},
+    {"_key": "E"}
+  ],
+  "edges": [
+    {"_from": "X", "_to": "A"},
+    {"_from": "X", "_to": "B"},
+    {"_from": "X", "_to": "C"},
+    {"_from": "X", "_to": "D"},
+    {"_from": "X", "_to": "E"},
+    {"_from": "A", "_to": "B"},
+    {"_from": "B", "_to": "C"},
+    {"_from": "D", "_to": "E"}
+  ]
+}
